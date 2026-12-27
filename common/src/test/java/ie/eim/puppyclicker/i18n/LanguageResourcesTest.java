@@ -25,7 +25,7 @@ import org.junit.jupiter.api.Test;
 
 class LanguageResourcesTest {
     private static final String LANGUAGE_RESOURCE_DIRECTORY = "assets/puppyclicker/lang";
-    private static final Pattern FORMAT_SPECIFIER = Pattern.compile("%(?:\\d+\\$)?([a-zA-Z%])");
+    private static final Pattern FORMAT_SPECIFIER = Pattern.compile("%%|%(?:([1-9]\\d*)\\$)?s");
     private static final Pattern PUPPYCLICKER_TRANSLATION_KEY = Pattern.compile(
             "\\\"((?:item|message|screen|tooltip)\\.puppyclicker\\.[^\\\"]+"
                     + "|key\\.(?:categories\\.puppyclicker|category\\.puppyclicker\\.[^\\\"]+"
@@ -128,14 +128,27 @@ class LanguageResourcesTest {
         }
     }
 
-    private static List<String> formatArguments(String value) {
+    @Test
+    void numberedArgumentsMayReorderButCannotSubstituteAnotherValue() {
+        assertEquals(formatArguments("%s of %s"), formatArguments("%2$s / %1$s"));
+        assertEquals(List.of(1, 1), formatArguments("%1$s / %1$s"));
+        assertEquals(List.of(1), formatArguments("%% %s"));
+    }
+
+    private static List<Integer> formatArguments(String value) {
         Matcher matcher = FORMAT_SPECIFIER.matcher(value);
-        Stream.Builder<String> arguments = Stream.builder();
-        while (matcher.find()) {
-            String conversion = matcher.group(1);
-            if (!conversion.equals("%")) {
-                arguments.add(conversion.toLowerCase());
+        Stream.Builder<Integer> arguments = Stream.builder();
+        int implicitIndex = 1;
+        int start = 0;
+        while ((start = value.indexOf('%', start)) >= 0) {
+            if (!matcher.region(start, value.length()).lookingAt()) {
+                throw new AssertionError("Invalid Minecraft placeholder in: " + value);
             }
+            if (!matcher.group().equals("%%")) {
+                String index = matcher.group(1);
+                arguments.add(index == null ? implicitIndex++ : Integer.parseInt(index));
+            }
+            start = matcher.end();
         }
         return arguments.build().sorted().toList();
     }

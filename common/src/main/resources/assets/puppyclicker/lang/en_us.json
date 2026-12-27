@@ -40,6 +40,7 @@
   "screen.puppyclicker.friends.empty": "No accepted PuppyClicker friends found",
   "screen.puppyclicker.friends.loading": "Loading accepted friends…",
   "screen.puppyclicker.friends.next": "Next",
+  "screen.puppyclicker.friends.page": "Choose a friend · Page %1$s of %2$s",
   "screen.puppyclicker.friends.previous": "Previous",
   "screen.puppyclicker.friends.refresh": "Refresh",
   "screen.puppyclicker.friends.title": "Bind Puppy Clicker",
@@ -63,12 +64,12 @@
   "screen.puppyclicker.config.title": "Connect PuppyClicker",
   "screen.puppyclicker.config.validate_save": "Connect & Save",
   "screen.puppyclicker.automations.action_type": "Damage action: %s",
-  "screen.puppyclicker.automations.advancement_clicks": "Clicks on advancements",
+  "screen.puppyclicker.automations.advancement_clicks": "Advancement clicks",
   "screen.puppyclicker.automations.cooldown": "Damage cooldown: %s s",
   "screen.puppyclicker.automations.damage_shocks": "OSC actions on damage",
-  "screen.puppyclicker.automations.damage_mode": "Damage from: %s",
-  "screen.puppyclicker.automations.damage_mode.all": "Anything",
-  "screen.puppyclicker.automations.damage_mode.clicker_holder": "Carries my clicker",
+  "screen.puppyclicker.automations.damage_mode": "From: %s",
+  "screen.puppyclicker.automations.damage_mode.all": "Any source",
+  "screen.puppyclicker.automations.damage_mode.clicker_holder": "My clicker holder",
   "screen.puppyclicker.automations.description": "Choose which Minecraft events send self-actions to your own PuppyClicker devices.",
   "screen.puppyclicker.automations.duration": "Duration: %s ms",
   "screen.puppyclicker.automations.intensity": "Intensity: %s",
@@ -82,6 +83,5 @@
   "tooltip.puppyclicker.clicker.consent": "Clicks are sent only when you use this item",
   "tooltip.puppyclicker.clicker.rebind": "Sneak + right-click to change friend",
   "tooltip.puppyclicker.clicker.unbound": "Unbound",
-  "tooltip.puppyclicker.clicker.use": "Right-click to send a click",
-  "screen.puppyclicker.friends.page": "Choose a friend · Page %1$s of %2$s"
+  "tooltip.puppyclicker.clicker.use": "Right-click to send a click"
 }

@@ -146,7 +146,7 @@ PuppyClicker API key and does not connect to the PuppyClicker API.
    verifies the key through `GET /api/v2/me`, then checks online OSC actions
    and their limits through `GET /api/v2/puppies/self/actions` before saving.
 5. To opt into gameplay-triggered actions, choose **Automations…** and
-   enable **Clicks on advancements**, **OSC actions on damage**, or both. The
+   enable **Advancement clicks**, **OSC actions on damage**, or both. The
    damage controls let you choose whether any damage counts or only an attack
    from someone carrying a clicker bound to you, plus an available action type,
    intensity, and duration. Each category is independent and disabled by
@@ -185,7 +185,7 @@ Git.
 
 A bound clicker stores the selected friend's public PuppyClicker identifier and
 display name. Minecraft synchronises item data, so that binding information is
-visible to the Minecraft server. For the optional **Carries my clicker** damage
+visible to the Minecraft server. For the optional **My clicker holder** damage
 mode, the server includes the canonical public IDs from bound Puppy Clickers in
 the attacker's inventory in the damage event sent to the victim's client. The
 client compares those IDs with the public account ID cached by **Connect &
