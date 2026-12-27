@@ -43,6 +43,12 @@ jobs:
             exit 1
           fi
 
+      - name: Install Java 8 for Forge mappings
+        uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: "8"
+
       - name: Set up Java 21
         uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
         with:
@@ -125,7 +131,11 @@ jobs:
           echo "targets=$(jq -c . .github/release-targets.json)" >> "$GITHUB_OUTPUT"
 
       - name: Build release JARs
-        run: ./gradlew --no-daemon build
+        env:
+          JAVA_TOOL_OPTIONS: -Dorg.gradle.java.installations.fromEnv=JAVA_HOME_8_X64,JAVA_HOME_17_X64,JAVA_HOME_21_X64,JAVA_HOME_25_X64
+        run: |
+          ./gradlew --no-daemon --no-configuration-cache build
+          python3 .github/scripts/check-mod-jar.py
 
       - name: Prepare release assets
         shell: bash
