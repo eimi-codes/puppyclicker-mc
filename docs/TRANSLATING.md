@@ -7,12 +7,12 @@ directory:
 
 Minecraft automatically falls back to US English when a locale is not present.
 The canonical `en_us.json` file therefore defines the complete set of keys for
-Fabric and NeoForge. Do not add or edit copies under an individual loader.
+Fabric, Forge and NeoForge. Do not add or edit copies under an individual loader.
 
 ## Add a locale
 
 1. Copy `en_us.json` in the same directory and name the copy with Minecraft's
-   locale identifier, such as `ga_ie.json`.
+   locale identifier, such as `fr_fr.json`.
 2. Translate every value, but leave the JSON keys unchanged.
 3. Run `./gradlew :common:test` from the repository root.
 4. Test the locale in Minecraft, including the configuration screen, friend
@@ -43,8 +43,9 @@ grows.
 
 ## Language priorities
 
-The first review targets are British English and Irish, followed by languages
-requested by players. Minecraft's novelty language choices are welcome too;
+US English, British English and Irish ship together. The Irish text is a
+draft for fluent-speaker review. The app’s English menu names and device
+action identifiers are retained to match their external labels. Minecraft's novelty language choices are welcome too;
 Pirate Speak, LOLCAT, Upside Down, Anglish, and Shakespearean English should be
 kept in separate locale files and reviewed for a consistent voice.
 

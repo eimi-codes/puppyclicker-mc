@@ -62,11 +62,10 @@ library mod to install.
 ## Installation and use
 
 1. Install the matching JAR on both the Minecraft client and server.
-2. On NeoForge or Forge, open **Mods → PuppyClicker for Minecraft → Config**.
-   On Fabric, press `O`; the binding can be changed under Controls.
-3. Enter the personal PuppyClicker API key and choose **Validate & Save**.
+2. Press `O` in a world. Forge and NeoForge also offer **Mods → PuppyClicker for Minecraft → Config**.
+3. Choose **Key Help** for instructions, paste your Public API v2 key and choose **Connect & Save**.
 4. Press `P` for a self-click, or enable either automation category from
-   **Automated Actions…**.
+   **Automations…**.
 5. Craft a clicker from a stone button, iron nugget, and redstone in any
    arrangement.
 

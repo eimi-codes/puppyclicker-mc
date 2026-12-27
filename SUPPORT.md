@@ -22,9 +22,9 @@ PuppyClicker account. It is not your password.
 1. Open the PuppyClicker app.
 2. Go to **Settings → Integrations & Custom Actions → Public API Keys**.
 3. Create a **v2** key and copy it. A valid key begins with `pak_`.
-4. In Minecraft, press `O` on Fabric or NeoForge, paste the key into
-   **Connect PuppyClicker**, and choose **Connect & Save**. On Forge, use
-   **Mods → PuppyClicker for Minecraft → Config** instead.
+4. In Minecraft, press `O` in a world, paste the key into
+   **Connect PuppyClicker**, and choose **Connect & Save**. On Forge and NeoForge, you can also use
+   **Mods → PuppyClicker for Minecraft → Config**.
 
 Keep the key private. If you accidentally share it, revoke or replace it in
 PuppyClicker.

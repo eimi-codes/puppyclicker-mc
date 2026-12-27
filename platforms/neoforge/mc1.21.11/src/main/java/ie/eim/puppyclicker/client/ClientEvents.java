@@ -42,7 +42,8 @@ public final class ClientEvents {
 
     public static void onClientTick(ClientTickEvent.Post event) {
         Minecraft client = Minecraft.getInstance();
-        if (!setupHintShown && client.player != null && PuppyClickerConfig.apiKey().isBlank()) {
+        if (!setupHintShown && client.player != null && client.screen == null
+                && !OPEN_SETTINGS.isUnbound() && PuppyClickerConfig.apiKey().isBlank()) {
             setupHintShown = true;
             client.player.displayClientMessage(Component.translatable(
                     "message.puppyclicker.setup_hint",
@@ -52,7 +53,9 @@ public final class ClientEvents {
             ClientClickService.sendSelfClick();
         }
         while (OPEN_SETTINGS.consumeClick()) {
-            client.setScreen(new PuppyClickerConfigScreen(client.screen));
+            if (client.player != null && client.screen == null) {
+                client.setScreen(new PuppyClickerConfigScreen(null));
+            }
         }
     }
 }

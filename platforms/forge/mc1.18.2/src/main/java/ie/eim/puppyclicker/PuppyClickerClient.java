@@ -36,6 +36,7 @@ public final class PuppyClickerClient {
         ClickerItem.setClientUseHandler(ClientClickerActions::useClicker);
         AutomationTriggerPayload.setClientHandler(ClientAutomationService::handleTrigger);
         ClientRegistry.registerKeyBinding(ClientEvents.selfClickMapping());
+        ClientRegistry.registerKeyBinding(ClientEvents.settingsMapping());
         MinecraftForge.EVENT_BUS.addListener(ClientEvents::onClientTick);
     }
 }

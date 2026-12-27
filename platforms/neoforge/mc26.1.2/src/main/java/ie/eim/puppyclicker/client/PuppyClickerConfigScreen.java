@@ -18,7 +18,7 @@ import net.minecraft.network.chat.Style;
 import net.minecraft.util.FormattedCharSequence;
 
 /**
- * Credential editor exposed through Mods -> Config.
+ * Client-side connection and credential editor.
  *
  * <p>The draft remains unsaved until {@code GET /me} accepts it and device capabilities are
  * checked. The field is masked by default,
@@ -36,6 +36,7 @@ public final class PuppyClickerConfigScreen extends Screen {
     private Button validateButton;
     private Button clearButton;
     private Button getKeyButton;
+    private Button automationsButton;
     private boolean masked = true;
     private boolean validating;
 
@@ -57,7 +58,7 @@ public final class PuppyClickerConfigScreen extends Screen {
         apiKeyField = new MaskedEditBox(
                 this.font,
                 left,
-                72,
+                49,
                 contentWidth - visibilityWidth - 6,
                 FIELD_HEIGHT,
                 Component.translatable("screen.puppyclicker.config.api_key"));
@@ -77,39 +78,39 @@ public final class PuppyClickerConfigScreen extends Screen {
         visibilityButton = this.addRenderableWidget(Button.builder(
                         visibilityLabel(),
                         button -> toggleVisibility())
-                .bounds(left + contentWidth - visibilityWidth, 72, visibilityWidth, FIELD_HEIGHT)
+                .bounds(left + contentWidth - visibilityWidth, 49, visibilityWidth, FIELD_HEIGHT)
                 .build());
 
         validateButton = this.addRenderableWidget(Button.builder(
                         Component.translatable("screen.puppyclicker.config.validate_save"),
                         button -> validateAndSave())
-                .bounds(this.width / 2 - 100, 142, 200, 20)
+                .bounds(this.width / 2 - 120, 122, 240, 20)
                 .build());
 
         getKeyButton = this.addRenderableWidget(Button.builder(
                         Component.translatable("screen.puppyclicker.config.get_key"),
                         button -> showApiKeyHelp())
-                .bounds(this.width / 2 - 100, 168, 98, 20)
+                .bounds(this.width / 2 - 120, 148, 118, 20)
                 .build());
 
-        this.addRenderableWidget(Button.builder(
+        automationsButton = this.addRenderableWidget(Button.builder(
                         Component.translatable("screen.puppyclicker.config.automations_short"),
                         button -> {
                             if (this.minecraft != null) {
                                 this.minecraft.setScreen(new AutomationConfigScreen(this));
                             }
                         })
-                .bounds(this.width / 2 + 2, 168, 98, 20)
+                .bounds(this.width / 2 + 2, 148, 118, 20)
                 .build());
 
         clearButton = this.addRenderableWidget(Button.builder(
                         Component.translatable("screen.puppyclicker.config.clear"),
                         button -> clearSavedKey())
-                .bounds(this.width / 2 - 100, 194, 98, 20)
+                .bounds(this.width / 2 - 120, 174, 118, 20)
                 .build());
 
         this.addRenderableWidget(Button.builder(Component.translatable("gui.done"), button -> onClose())
-                .bounds(this.width / 2 + 2, 194, 98, 20)
+                .bounds(this.width / 2 + 2, 174, 118, 20)
                 .build());
 
         updateValidateButton();
@@ -148,9 +149,15 @@ public final class PuppyClickerConfigScreen extends Screen {
         if (getKeyButton != null) {
             getKeyButton.active = !validating;
         }
+        if (automationsButton != null) {
+            automationsButton.active = !validating;
+        }
     }
 
     private void clearSavedKey() {
+        if (!masked) {
+            toggleVisibility();
+        }
         PuppyClickerConfig.clearApiKey();
         draftApiKey = "";
         apiKeyField.setValue("");
@@ -173,6 +180,9 @@ public final class PuppyClickerConfigScreen extends Screen {
             return;
         }
 
+        if (!masked) {
+            toggleVisibility();
+        }
         validating = true;
         status = Component.translatable("screen.puppyclicker.config.status.validating");
         updateValidateButton();
@@ -228,7 +238,9 @@ public final class PuppyClickerConfigScreen extends Screen {
                     .withStyle(ChatFormatting.RED);
             case NETWORK_UNAVAILABLE -> Component.translatable("message.puppyclicker.network_unavailable")
                     .withStyle(ChatFormatting.RED);
-            case NETWORK_ERROR, INVALID_RESPONSE -> Component.translatable("message.puppyclicker.network_error")
+            case INVALID_RESPONSE -> Component.translatable("message.puppyclicker.invalid_response")
+                    .withStyle(ChatFormatting.RED);
+            case NETWORK_ERROR -> Component.translatable("message.puppyclicker.network_error")
                     .withStyle(ChatFormatting.RED);
         };
     }
@@ -260,21 +272,21 @@ public final class PuppyClickerConfigScreen extends Screen {
         super.extractRenderState(graphics, mouseX, mouseY, partialTick);
         int contentWidth = Math.min(CONTENT_WIDTH, this.width - 32);
         int left = (this.width - contentWidth) / 2;
-        graphics.centeredText(this.font, this.title, this.width / 2, 28, 0xFFFFFF);
+        graphics.centeredText(this.font, this.title, this.width / 2, 14, 0xFFFFFF);
         graphics.text(
                 this.font,
                 Component.translatable("screen.puppyclicker.config.api_key"),
                 left,
-                59,
-                0xA0A0A0);
+                36,
+                0xC0C0C0);
         MultiLineLabel.create(this.font, this.status, contentWidth)
-                .visitLines(TextAlignment.CENTER, this.width / 2, 100, 9, graphics.textRenderer());
+                .visitLines(TextAlignment.CENTER, this.width / 2, 77, 9, graphics.textRenderer());
         MultiLineLabel.create(
                         this.font,
                         Component.translatable("screen.puppyclicker.config.privacy")
-                                .withColor(0x808080),
+                                .withColor(0xC0C0C0),
                         contentWidth)
-                .visitLines(TextAlignment.CENTER, this.width / 2, 220, 9, graphics.textRenderer());
+                .visitLines(TextAlignment.CENTER, this.width / 2, 202, 9, graphics.textRenderer());
     }
 
     @Override

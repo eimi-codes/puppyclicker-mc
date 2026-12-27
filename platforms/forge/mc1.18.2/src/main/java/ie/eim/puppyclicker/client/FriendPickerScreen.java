@@ -46,6 +46,14 @@ public final class FriendPickerScreen extends Screen {
         int contentWidth = Math.min(320, this.width - 32);
         int left = (this.width - contentWidth) / 2;
         int pageSize = pageSize();
+        // GUI scale or window size changes can reduce the number of pages.
+        int pageCount = Math.max(1, (friends.size() + pageSize - 1) / pageSize);
+        page = Math.min(page, pageCount - 1);
+        if (!friends.isEmpty()) {
+            status = pageCount > 1
+                    ? new TranslatableComponent("screen.puppyclicker.friends.page", page + 1, pageCount)
+                    : new TranslatableComponent("screen.puppyclicker.friends.choose");
+        }
         int firstIndex = page * pageSize;
         int lastIndex = Math.min(friends.size(), firstIndex + pageSize);
 
@@ -60,9 +68,10 @@ public final class FriendPickerScreen extends Screen {
         }
 
         int controlsY = this.height - 52;
+        int controlWidth = (contentWidth - 12) / 3;
         if (page > 0) {
             this.addRenderableWidget(new Button(
-                    left, controlsY, 98, 20,
+                    left, controlsY, controlWidth, 20,
                     new TranslatableComponent("screen.puppyclicker.friends.previous"),
                     button -> {
                         page--;
@@ -71,7 +80,7 @@ public final class FriendPickerScreen extends Screen {
         }
         if (lastIndex < friends.size()) {
             this.addRenderableWidget(new Button(
-                    left + contentWidth - 98, controlsY, 98, 20,
+                    left + contentWidth - controlWidth, controlsY, controlWidth, 20,
                     new TranslatableComponent("screen.puppyclicker.friends.next"),
                     button -> {
                         page++;
@@ -80,7 +89,7 @@ public final class FriendPickerScreen extends Screen {
         }
         if (!loading) {
             this.addRenderableWidget(new Button(
-                    this.width / 2 - 49, controlsY, 98, 20,
+                    (this.width - controlWidth) / 2, controlsY, controlWidth, 20,
                     new TranslatableComponent("screen.puppyclicker.friends.refresh"),
                     button -> refresh()));
         }
@@ -111,9 +120,11 @@ public final class FriendPickerScreen extends Screen {
     }
 
     private void refresh() {
-        if (this.minecraft == null) {
+        if (this.minecraft == null || loading) {
             return;
         }
+        friends = List.of();
+        page = 0;
         String apiKey = PuppyClickerConfig.apiKey().trim();
         if (apiKey.isEmpty()) {
             loading = false;
@@ -129,8 +140,6 @@ public final class FriendPickerScreen extends Screen {
         }
 
         loading = true;
-        friends = List.of();
-        page = 0;
         status = new TranslatableComponent("screen.puppyclicker.friends.loading");
         rebuildWidgets();
 
@@ -174,6 +183,12 @@ public final class FriendPickerScreen extends Screen {
         };
     }
 
+    @Override
+    public Component getNarrationMessage() {
+        return new TextComponent("").append(this.title).append(". ").append(this.status).append(". ")
+                .append(new TranslatableComponent("screen.puppyclicker.friends.binding_notice"));
+    }
+
     private void bind(PuppyFriend friend) {
         // The server authoritatively applies binding data to the item currently in this hand.
         ModNetworking.sendToServer(new BindClickerPayload(
@@ -189,13 +204,14 @@ public final class FriendPickerScreen extends Screen {
         // otherwise a second background pass blurs this text while leaving buttons sharp.
         super.render(poseStack, mouseX, mouseY, partialTick);
         drawCenteredString(poseStack, this.font, this.title, this.width / 2, 16, 0xFFFFFF);
-        drawCenteredString(poseStack, this.font, this.status, this.width / 2, 34, 0xB0B0B0);
         int contentWidth = Math.min(360, this.width - 32);
+        MultiLineLabel.create(this.font, this.status, contentWidth)
+                .renderCentered(poseStack, this.width / 2, 34, 9, 0xFFFFFF);
         MultiLineLabel.create(
                         this.font,
                         new TranslatableComponent("screen.puppyclicker.friends.binding_notice"),
                         contentWidth)
-                .renderCentered(poseStack, this.width / 2, this.height - 79, 9, 0x808080);
+                .renderCentered(poseStack, this.width / 2, this.height - 79, 9, 0xC0C0C0);
     }
 
     @Override
