@@ -2,8 +2,12 @@ name: Publish GitHub Release
 
 on:
   push:
-    tags:
-      - "v*.*.*"
+    branches:
+      - "release/2.1.1"
+
+env:
+  RELEASE_TAG: v2.1.1
+  RELEASE_COMMIT: 47b9984b4ccd88e82bb91eac22b7a152530c497d
 
 # Repository writes are limited to the GitHub release; marketplace uploads use
 # their dedicated API tokens and run with read-only repository permissions.
@@ -11,7 +15,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: release-${{ github.ref }}
+  group: release-refs/tags/v2.1.1
   cancel-in-progress: false
 
 jobs:
@@ -25,10 +29,17 @@ jobs:
       targets: ${{ steps.targets.outputs.targets }}
 
     steps:
-      - name: Check out tagged source
+      - name: Check out the verified merge commit
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
+          ref: ${{ env.RELEASE_COMMIT }}
           fetch-depth: 0
+
+      - name: Verify the source commit and expected tree
+        run: |
+          test "$(git rev-parse HEAD)" = "$RELEASE_COMMIT"
+          test "$(git rev-parse HEAD^{tree})" = "1e2ac590a1d77d3dfea4fd5222b8e23a8fb04d69"
+          git merge-base --is-ancestor HEAD origin/main
 
       - name: Check marketplace publishing credentials
         shell: bash
@@ -92,7 +103,7 @@ jobs:
         run: |
           set -euo pipefail
 
-          tag="$GITHUB_REF_NAME"
+          tag="$RELEASE_TAG"
           if [[ ! "$tag" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-[0-9A-Za-z]+([.-][0-9A-Za-z]+)*)?$ ]]; then
             echo "Release tag must use vMAJOR.MINOR.PATCH or vMAJOR.MINOR.PATCH-prerelease." >&2
             exit 1
@@ -179,11 +190,24 @@ jobs:
             exit 1
           fi
 
+      - name: Tag the verified build for PuppyClicker 2.1.1
+        shell: bash
+        run: |
+          set -euo pipefail
+          ref="refs/tags/$RELEASE_TAG"
+          if git show-ref --verify --quiet "$ref"; then
+            test "$(git rev-parse "$ref^{commit}")" = "$RELEASE_COMMIT"
+            test "$(git cat-file -t "$ref")" = tag
+          else
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' tag -a "$RELEASE_TAG" "$RELEASE_COMMIT" -m "PuppyClicker for Minecraft $RELEASE_TAG"
+            git push origin "$ref:$ref"
+          fi
+
       - name: Publish GitHub Release
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: ${{ github.ref_name }}
+          TAG: ${{ env.RELEASE_TAG }}
           VERSION: ${{ steps.version.outputs.version }}
           PRERELEASE: ${{ steps.version.outputs.prerelease }}
         run: |
@@ -207,6 +231,9 @@ jobs:
           fi
 
           gh "${args[@]}"
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name' | sort > published.txt
+          printf '%s\n' "${assets[@]##*/}" | sort > expected.txt
+          diff -u expected.txt published.txt
 
   publish-marketplaces:
     name: ${{ matrix.platform }} · ${{ matrix.target.display }} ${{ matrix.target.minecraft }}
@@ -239,11 +266,11 @@ jobs:
           filename="$(basename "$artifact")"
 
           mkdir -p marketplace
-          gh release download "$GITHUB_REF_NAME" \
+          gh release download "$RELEASE_TAG" \
             --repo "$GITHUB_REPOSITORY" \
             --pattern "$filename" \
             --dir marketplace
-          gh release view "$GITHUB_REF_NAME" \
+          gh release view "$RELEASE_TAG" \
             --repo "$GITHUB_REPOSITORY" \
             --json body \
             --jq .body > marketplace/release-notes.md
