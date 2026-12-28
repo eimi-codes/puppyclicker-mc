@@ -7,12 +7,12 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
-## [2.1.1]
+## [2.1.1] - 2026-12-28
 
 ### Added
 
-- Dedicated 16×16 Puppy Clicker item artwork and model presentation created by
-  Chloe.
+- [Chloe](https://puppyl.ink/chloe) created a dedicated 16×16 texture and
+  handheld model for the Puppy Clicker.
 - Translation contribution guidance and automated checks for complete locale
   key sets, non-blank values, and preserved format arguments.
 - A one-time setup hint when joining a world without a saved API key.
@@ -22,10 +22,9 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
-- Loader-neutral translations, item models, and textures now have one shared
-  resource source instead of separate Fabric, NeoForge, and Forge copies.
-- The connection screen now identifies the required Public API v2 key, explains
-  where to create it, and uses task-oriented button and status wording.
+- Fabric, NeoForge and Forge now share translations, item models and textures.
+- The connection screen explains which Public API v2 key you need and where
+  to create it. Choose **Key Help** to see the instructions in game.
 
 ### Fixed
 
@@ -33,11 +32,11 @@ and the project uses [Semantic Versioning](https://semver.org/).
   when shown on Fabric.
 - Friend navigation buttons fit narrow windows. Resizing no longer leaves
   the picker on a page that has disappeared.
-- Opening Automations while connecting can no longer strand validation.
+- The Automations button stays disabled while PuppyClicker checks your key.
   Connecting or clearing a key hides its value again.
 - CI configures only the requested target and provisions Java 8 for Forge
   mappings. CI and releases verify shared resources inside the finished JARs.
-- The one-second cooldown message no longer uses the awkward “second(s)” form.
+- Cooldown messages now show the time remaining in seconds using a short unit label.
 
 ## [2.1.0] - 2026-08-23
 
