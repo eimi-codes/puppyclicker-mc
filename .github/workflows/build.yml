@@ -78,11 +78,21 @@ jobs:
         if: matrix.name == 'Common tests'
         run: .github/scripts/validate-release-targets.sh
 
+      # ForgeGradle's mapping tool runs in a separate JVM and needs Java 8.
+      - name: Install Java 8 for Forge mappings
+        if: startsWith(matrix.name, 'Forge ')
+        uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: "8"
+
       - name: Set up Java ${{ matrix.java }}
         uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
         with:
           distribution: temurin
-          java-version: ${{ matrix.java }}
+          java-version: |
+            17
+            ${{ matrix.java }}
           cache: gradle
 
       - name: Prepare Gradle wrapper
@@ -104,4 +114,16 @@ jobs:
           done
 
       - name: Build and test
-        run: ./gradlew --no-daemon ${{ matrix.task }}
+        env:
+          GRADLE_TASK: ${{ matrix.task }}
+        run: |
+          if [[ "$GRADLE_TASK" == :platforms:forge:* ]]; then
+            export JAVA_TOOL_OPTIONS="-Dorg.gradle.java.installations.fromEnv=JAVA_HOME_8_X64,JAVA_HOME_17_X64,JAVA_HOME_21_X64,JAVA_HOME_25_X64"
+          fi
+          ./gradlew --no-daemon --configure-on-demand --no-configuration-cache "$GRADLE_TASK"
+
+      - name: Verify packaged clicker and translations
+        if: matrix.name != 'Common tests'
+        env:
+          GRADLE_TASK: ${{ matrix.task }}
+        run: python3 .github/scripts/check-mod-jar.py "$GRADLE_TASK"

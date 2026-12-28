@@ -15,6 +15,7 @@ all useful contributions.
 - [Development setup](#development-setup)
 - [Building and verification](#building-and-verification)
 - [Code and documentation](#code-and-documentation)
+- [Translations](#translations)
 - [Publishing a release](#publishing-a-release)
 - [Licence and assets](#licence-and-assets)
 
@@ -47,6 +48,7 @@ request. If a key has been exposed, replace it through PuppyClicker immediately.
 
 ## Development setup
 
+ForgeGradle may also need a Java 8 JDK for its mapping tools. CI installs it separately.
 Clone the repository and ensure Java 17, Java 21, and Java 25 JDKs are
 available. Gradle's toolchain resolver can obtain a missing JDK. On macOS or Linux, make the Gradle
 wrapper executable before the first run:
@@ -90,7 +92,9 @@ to the change. Network, configuration, item, or UI changes should also be
 checked in each affected development client. Relevant manual checks include:
 
 - The mod appears in the loader's mod list. Its Config button opens on
-  NeoForge/Forge, and the settings keybind opens the screen on Fabric.
+  NeoForge/Forge, and the settings keybind opens the screen on all loaders.
+- Test Irish and both English locales at high GUI scale, including the setup
+  hint, key help, friend pagination after resizing and narrator output.
 - API-key input is masked and a valid key can be validated and saved.
 - The self-click keybind appears under Controls and remains configurable.
 - Click requests do not freeze or noticeably stall the client.
@@ -118,6 +122,13 @@ credentials or real friend identifiers in examples.
 If behaviour changes, update the README, translations, and relevant metadata
 in the same contribution. New player-facing text must use translation keys
 rather than hard-coded strings.
+
+## Translations
+
+All loaders use the language files under `common/`. See the
+[translation guide](docs/TRANSLATING.md) for locale naming, placeholder rules,
+review expectations, and the focused verification command. Translations are
+welcome from non-programmers as well as code contributors.
 
 ## Publishing a release
 

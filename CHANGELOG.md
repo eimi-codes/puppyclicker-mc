@@ -7,6 +7,37 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [2.1.1] - 2026-12-28
+
+### Added
+
+- [Chloe](https://puppyl.ink/chloe) created a dedicated 16×16 texture and
+  handheld model for the Puppy Clicker.
+- Translation contribution guidance and automated checks for complete locale
+  key sets, non-blank values, and preserved format arguments.
+- A one-time setup hint when joining a world without a saved API key.
+- A configurable `O` shortcut for opening setup on Forge and NeoForge, matching Fabric.
+- British English and Irish translations, including narration and setup help.
+- Page numbers and a narrated privacy notice in the friend picker.
+
+### Changed
+
+- Fabric, NeoForge and Forge now share translations, item models and textures.
+- The connection screen explains which Public API v2 key you need and where
+  to create it. Choose **Key Help** to see the instructions in game.
+
+### Fixed
+
+- Missing-API-key feedback no longer names NeoForge's TOML configuration file
+  when shown on Fabric.
+- Friend navigation buttons fit narrow windows. Resizing no longer leaves
+  the picker on a page that has disappeared.
+- The Automations button stays disabled while PuppyClicker checks your key.
+  Connecting or clearing a key hides its value again.
+- CI configures only the requested target and provisions Java 8 for Forge
+  mappings. CI and releases verify shared resources inside the finished JARs.
+- Cooldown messages now show the time remaining in seconds using a short unit label.
+
 ## [2.1.0] - 2026-08-23
 
 ### Added
@@ -91,7 +122,8 @@ and the project uses [Semantic Versioning](https://semver.org/).
 - Asynchronous API requests, controlled error feedback, rate-limit handling,
   and dedicated-server-safe client separation.
 
-[Unreleased]: https://github.com/eimi-codes/puppyclicker-mc/compare/v2.1.0...HEAD
+[Unreleased]: https://github.com/eimi-codes/puppyclicker-mc/compare/v2.1.1...HEAD
+[2.1.1]: https://github.com/eimi-codes/puppyclicker-mc/compare/v2.1.0...v2.1.1
 [2.1.0]: https://github.com/eimi-codes/puppyclicker-mc/compare/v2.0.0...v2.1.0
 [2.0.0]: https://github.com/eimi-codes/puppyclicker-mc/compare/v1.0.0...v2.0.0
 [1.0.0]: https://github.com/eimi-codes/puppyclicker-mc/releases/tag/v1.0.0

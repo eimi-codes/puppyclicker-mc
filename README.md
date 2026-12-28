@@ -41,6 +41,7 @@ Repository documents:
 
 - [Support guide](SUPPORT.md)
 - [Contributor guide](CONTRIBUTING.md)
+- [Translation guide](docs/TRANSLATING.md)
 - [Release history](CHANGELOG.md)
 - [Modrinth description](MODRINTH.md)
 - [CurseForge description](CURSEFORGE.md)
@@ -70,10 +71,12 @@ Minecraft click:
 ## Features
 
 - Send a self-click using a configurable keybind, set to `P` by default.
-- Configure and validate a PuppyClicker API key through
-  **Mods → PuppyClicker for Minecraft → Config**.
+- Press `O` to connect your account or review your settings.
+- Use US English, British English or Irish through Minecraft’s language menu.
 - Retrieve the account's accepted PuppyClicker friends.
 - Craft multiple Puppy Clicker items and bind each stack to a different friend.
+- Use dedicated Puppy Clicker item art created by
+  [Chloe](https://puppyl.ink/chloe).
 - Send clicks without blocking Minecraft's render thread.
 - Optionally send a self-click to the player's own devices after earning a
   visible advancement.
@@ -115,7 +118,7 @@ Fabric or NeoForge.
 
 All versions also require:
 
-- A PuppyClicker account and personal API key beginning with `pak_`
+- A PuppyClicker account and Public API v2 key beginning with `pak_`
 - The same matching mod JAR installed on both the Minecraft client and server
 
 The JARs are deliberately loader- and version-specific. For example, the Forge
@@ -134,21 +137,23 @@ PuppyClicker API key and does not connect to the PuppyClicker API.
 ## Setup and use
 
 1. Place the mod JAR in the `mods` directory for both the client and server.
-2. On NeoForge or Forge, open **Mods**, select **PuppyClicker for Minecraft**,
-   and choose **Config**. On Fabric, press `O` to open PuppyClicker settings;
-   this binding can be changed under Controls.
-3. Enter the API key in the masked field and choose **Validate & Save**. The mod
+2. In a world, press `O` to open **Connect PuppyClicker**. Change the binding
+   under Controls if needed. Forge and NeoForge also offer **Mods → PuppyClicker
+   for Minecraft → Config**. Choose **Key Help** for instructions.
+3. In the PuppyClicker app, open **Settings → Integrations & Custom Actions →
+   Public API Keys**. Create a **v2** key and copy it. Do not use a v1 key.
+4. Paste the key into the masked field and choose **Connect & Save**. The mod
    verifies the key through `GET /api/v2/me`, then checks online OSC actions
    and their limits through `GET /api/v2/puppies/self/actions` before saving.
-4. To opt into gameplay-triggered actions, choose **Automated Actions…** and
-   enable **Clicks on advancements**, **OSC actions on damage**, or both. The
+5. To opt into gameplay-triggered actions, choose **Automations…** and
+   enable **Advancement clicks**, **OSC actions on damage**, or both. The
    damage controls let you choose whether any damage counts or only an attack
    from someone carrying a clicker bound to you, plus an available action type,
    intensity, and duration. Each category is independent and disabled by
    default.
-5. Press `P` to send a self-click. Change this binding under
+6. Press `P` to send a self-click. Change this binding under
    **Options → Controls → Key Binds → PuppyClicker** if needed.
-6. Craft a Puppy Clicker with a stone button, an iron nugget, and redstone in
+7. Craft a Puppy Clicker with a stone button, an iron nugget, and redstone in
    any arrangement.
 
 | Clicker interaction | Result |
@@ -180,10 +185,10 @@ Git.
 
 A bound clicker stores the selected friend's public PuppyClicker identifier and
 display name. Minecraft synchronises item data, so that binding information is
-visible to the Minecraft server. For the optional **Carries my clicker** damage
+visible to the Minecraft server. For the optional **My clicker holder** damage
 mode, the server includes the canonical public IDs from bound Puppy Clickers in
 the attacker's inventory in the damage event sent to the victim's client. The
-client compares those IDs with the public account ID cached by **Validate &
+client compares those IDs with the public account ID cached by **Connect &
 Save**. The API key is never included in that packet.
 
 Advancement automation sends a self-click through
@@ -199,18 +204,13 @@ prevents rapid repeat requests.
 
 ## Current scope and planned work
 
-The 2.1.0 feature set adds capability-aware OSC action controls and the option
-to limit damage automation to attacks from someone carrying the player's
-bound clicker. Every automation category remains off by default. The mod does
-not yet include incoming-click streaming, recent-click history, or a finished
-custom clicker texture.
+Every automation category remains off by default. Planned improvements include the following.
 
 - Connect to `GET /stream` with bearer-header SSE authentication.
 - Add accessible incoming-click HUD notifications, sounds, and optional paw
   particles.
 - Add a recent-click history screen.
-- Replace the temporary tripwire-hook item model with dedicated clicker art.
-- Add `en_gb` and `ga_ie` translations.
+- Review the Irish translation with fluent players and add community-requested locales.
 
 ## Help and feedback
 
